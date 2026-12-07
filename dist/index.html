@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroTech · Monitoramento do solo e apoio à decisão para irrigação</title>
+    <meta
+      name="description"
+      content="AgroTech: sistema inteligente de monitoramento do solo e apoio à decisão para irrigação do pequeno e médio produtor."
+    />
+    <meta name="theme-color" content="#243E36" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      /* Aplica o tema salvo antes de desenhar a página (evita piscar) */
+      try {
+        var temaSalvo = localStorage.getItem("agrotech-tema");
+        if (temaSalvo === "escuro" || (!temaSalvo && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (erro) {}
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#conteudo"
+      class="sr-only z-[60] rounded-full bg-trigo-400 px-5 py-3 font-bold text-floresta-900 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >Pular para o conteúdo</a
+    >
+    <header
+      id="cabecalho"
+      class="sticky top-0 z-50 border-b border-salvia-200/60 bg-campo-50/90 backdrop-blur-md transition-shadow dark:border-floresta-800 dark:bg-floresta-950/90"
+    >
+      <div class="container-site flex h-20 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3" aria-label="AgroTech, página inicial">
+          <svg class="size-10 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="14" class="fill-floresta-800 dark:fill-trigo-400" />
+            <path
+              d="M37 9C23 9 12.5 16 12.5 28c0 3.2.8 5.6 2.2 8 2.4-8.6 8-15 16.6-19-7 4.8-11.8 11.2-14.2 19.8 2.4.8 4.6.9 6.4.9 12 0 16.8-11.2 13.5-28.7Z"
+              class="fill-trigo-400 dark:fill-floresta-800"
+            />
+            <circle cx="34" cy="36" r="3" class="fill-agua-400" />
+          </svg>
+          <span class="leading-none">
+            <span class="block font-display text-2xl font-extrabold tracking-tight text-floresta-800 dark:text-campo-50"
+              >Agro<span class="text-trigo-500 dark:text-trigo-400">Tech</span></span
+            >
+            <span
+              class="mt-1 hidden text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-salvia-600 sm:block dark:text-salvia-300"
+              >Tecnologia a favor do campo</span
+            >
+          </span>
+        </a>
+        <nav aria-label="Menu principal" class="hidden lg:block">
+          <ul class="flex items-center gap-1">
+            <li><a href="index.html" class="link-nav" aria-current="page">Início</a></li>
+            <li><a href="solucao.html" class="link-nav">Solução</a></li>
+            <li><a href="painel.html" class="link-nav">Painel</a></li>
+            <li><a href="sobre.html" class="link-nav">Sobre</a></li>
+            <li><a href="contato.html" class="link-nav">Fale Conosco</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-btn-tema
+            class="grid size-11 place-items-center rounded-full border border-salvia-300 text-floresta-800 transition hover:bg-campo-100 dark:border-floresta-600 dark:text-campo-50 dark:hover:bg-floresta-800"
+            aria-label="Ativar modo escuro"
+            aria-pressed="false"
+          >
+            <svg
+              class="size-5 dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg
+            ><svg
+              class="hidden size-5 dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="btn-menu"
+            class="grid size-11 place-items-center rounded-full bg-floresta-800 text-campo-50 lg:hidden dark:bg-trigo-400 dark:text-floresta-900"
+            aria-expanded="false"
+            aria-controls="menu-mobile"
+            aria-label="Abrir menu"
+          >
+            <svg
+              class="size-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav
+        id="menu-mobile"
+        class="hidden border-t border-salvia-200/60 bg-campo-50 lg:hidden dark:border-floresta-800 dark:bg-floresta-950"
+        aria-label="Menu principal no celular"
+      >
+        <ul class="container-site flex flex-col gap-1 py-4">
+          <li><a href="index.html" class="link-nav block px-5 py-3 text-base" aria-current="page">Início</a></li>
+          <li><a href="solucao.html" class="link-nav block px-5 py-3 text-base">Solução</a></li>
+          <li><a href="painel.html" class="link-nav block px-5 py-3 text-base">Painel</a></li>
+          <li><a href="sobre.html" class="link-nav block px-5 py-3 text-base">Sobre</a></li>
+          <li><a href="contato.html" class="link-nav block px-5 py-3 text-base">Fale Conosco</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="conteudo" class="flex-1">
+      <!-- DESTAQUE PRINCIPAL -->
+      <section class="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-40 -left-40 size-[34rem] rounded-full bg-campo-100 blur-3xl dark:bg-floresta-800/50"
+        ></div>
+        <div class="container-site relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
+          <div>
+            <p class="eyebrow animate-surgir">
+              <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2.7s-6 6.4-6 11.3a6 6 0 0 0 12 0c0-4.9-6-11.3-6-11.3Z" />
+              </svg>
+              Monitoramento do solo
+            </p>
+            <h1
+              class="mt-6 animate-surgir text-[2.6rem] leading-[1.05] font-extrabold tracking-tight sm:text-6xl lg:text-7xl"
+            >
+              Irrigar na hora certa, com a
+              <span class="relative whitespace-nowrap text-salvia-600 dark:text-trigo-300"
+                >água na medida<svg
+                  class="absolute -bottom-2 left-0 w-full"
+                  viewBox="0 0 300 12"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 9 C80 2 200 2 298 7"
+                    fill="none"
+                    stroke="#C2A83E"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  /></svg></span
+              >.
+            </h1>
+            <p class="texto-apoio max-w-xl animate-surgir text-lg sm:text-xl">
+              O AgroTech mede a tensão da água no solo e transforma cada leitura em uma recomendação simples para o
+              pequeno e o médio produtor decidir quando irrigar.
+            </p>
+            <div class="mt-9 flex animate-surgir flex-col gap-3 sm:flex-row">
+              <a href="solucao.html" class="btn btn-primario"
+                >Ver como funciona
+                <svg
+                  class="size-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+              <a href="painel.html" class="btn btn-secundario">Abrir o painel do produtor</a>
+            </div>
+            <ul
+              class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-floresta-700 dark:text-salvia-200"
+            >
+              <li class="flex items-center gap-2">
+                <svg
+                  class="size-5 text-adequada"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                Acessível
+              </li>
+              <li class="flex items-center gap-2">
+                <svg
+                  class="size-5 text-adequada"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                Simples de usar
+              </li>
+              <li class="flex items-center gap-2">
+                <svg
+                  class="size-5 text-adequada"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                Baseado no seu solo
+              </li>
+            </ul>
+            <a
+              href="#pitch-video"
+              class="mt-6 inline-flex min-h-11 animate-surgir items-center gap-2 font-bold text-salvia-700 underline decoration-trigo-400 decoration-2 underline-offset-4 hover:text-floresta-900 dark:text-trigo-300 dark:hover:text-campo-50"
+              ><svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg
+              >Assistir ao Pitch Vídeo da Sprint 4</a
+            >
+          </div>
+
+          <div class="relative mx-auto w-full max-w-xl animate-surgir">
+            <div class="overflow-hidden rounded-4xl shadow-suave ring-1 ring-salvia-200 dark:ring-floresta-700">
+              <svg viewBox="0 0 520 440" class="h-auto w-full" role="img" aria-labelledby="ilustracao-titulo">
+                <title id="ilustracao-titulo">
+                  Ilustração: plantação de tomate com sensores de tensão da água instalados no solo a 20 e 40
+                  centímetros, ligados a um dispositivo de campo que envia os dados
+                </title>
+                <defs>
+                  <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#F1F7ED" />
+                    <stop offset="1" stop-color="#E0EEC6" />
+                  </linearGradient>
+                  <linearGradient id="solo" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#7A6249" />
+                    <stop offset=".45" stop-color="#5F4C39" />
+                    <stop offset="1" stop-color="#40342A" />
+                  </linearGradient>
+                  <radialGradient id="brilho">
+                    <stop offset="0" stop-color="#5BA9BE" stop-opacity=".55" />
+                    <stop offset="1" stop-color="#5BA9BE" stop-opacity="0" />
+                  </radialGradient>
+                  <clipPath id="recorte"><rect width="520" height="440" rx="32" /></clipPath>
+                </defs>
+                <g clip-path="url(#recorte)">
+                  <rect width="520" height="440" fill="url(#ceu)" />
+                  <circle cx="430" cy="74" r="38" fill="#DCC97A" opacity=".75" />
+                  <circle cx="430" cy="74" r="58" fill="#DCC97A" opacity=".18" />
+                  <path d="M0 180 C90 140 170 168 250 150 S420 120 520 158 V220 H0Z" fill="#A9C8AD" />
+                  <path d="M0 200 C120 176 230 196 330 182 S470 170 520 186 V220 H0Z" fill="#7CA982" />
+                  <rect y="214" width="520" height="226" fill="url(#solo)" />
+                  <path d="M0 214 H520" stroke="#3B5D42" stroke-width="6" />
+                  <g stroke="#CDBB9C" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round">
+                    <path
+                      d="M78 216 C74 240 84 258 76 286 M78 222 C92 244 98 262 108 280 M78 224 C62 246 56 262 48 276"
+                    />
+                    <path
+                      d="M178 216 C174 242 186 262 176 292 M178 222 C194 246 198 266 210 282 M178 224 C162 248 154 266 146 280"
+                    />
+                    <path
+                      d="M398 216 C394 242 406 262 396 292 M398 222 C414 246 418 266 430 282 M398 224 C382 248 374 266 366 280"
+                    />
+                  </g>
+                  <g>
+                    <g transform="translate(78 214)">
+                      <path d="M0 0 V-54" stroke="#3B5D42" stroke-width="4" />
+                      <path
+                        d="M0-22 C-22-28-30-44-26-56 C-10-50-2-40 0-22Z M0-34 C20-40 30-56 26-68 C10-62 2-52 0-34Z M0-50 C-14-56-18-68-14-78 C-4-72 0-64 0-50Z"
+                        fill="#4A7452"
+                      />
+                      <circle cx="-12" cy="-30" r="6" fill="#C0392B" />
+                      <circle cx="12" cy="-44" r="5" fill="#D9573F" />
+                    </g>
+                    <g transform="translate(178 214)">
+                      <path d="M0 0 V-58" stroke="#3B5D42" stroke-width="4" />
+                      <path
+                        d="M0-24 C-22-30-30-46-26-58 C-10-52-2-42 0-24Z M0-36 C20-42 30-58 26-70 C10-64 2-54 0-36Z M0-52 C-14-58-18-70-14-80 C-4-74 0-66 0-52Z"
+                        fill="#5E8F66"
+                      />
+                      <circle cx="14" cy="-30" r="6" fill="#C0392B" />
+                      <circle cx="-10" cy="-46" r="5" fill="#D9573F" />
+                    </g>
+                    <g transform="translate(398 214)">
+                      <path d="M0 0 V-56" stroke="#3B5D42" stroke-width="4" />
+                      <path
+                        d="M0-22 C-22-28-30-44-26-56 C-10-50-2-40 0-22Z M0-34 C20-40 30-56 26-68 C10-62 2-52 0-34Z M0-50 C-14-56-18-68-14-78 C-4-72 0-64 0-50Z"
+                        fill="#4A7452"
+                      />
+                      <circle cx="-12" cy="-32" r="6" fill="#D9573F" />
+                      <circle cx="12" cy="-46" r="5" fill="#C0392B" />
+                    </g>
+                  </g>
+                  <path d="M20 210 H500" stroke="#1D5262" stroke-width="3" stroke-linecap="round" />
+                  <g fill="#5BA9BE">
+                    <path d="M78 216c0 0-3 4-3 6a3 3 0 0 0 6 0c0-2-3-6-3-6Z" />
+                    <path d="M178 216c0 0-3 4-3 6a3 3 0 0 0 6 0c0-2-3-6-3-6Z" />
+                    <path d="M398 216c0 0-3 4-3 6a3 3 0 0 0 6 0c0-2-3-6-3-6Z" />
+                  </g>
+                  <circle cx="290" cy="290" r="40" fill="url(#brilho)" />
+                  <circle cx="290" cy="362" r="40" fill="url(#brilho)" />
+                  <rect x="286" y="150" width="8" height="226" rx="4" fill="#C7DCC9" />
+                  <rect x="279" y="282" width="22" height="16" rx="5" fill="#2F7D93" />
+                  <rect x="279" y="354" width="22" height="16" rx="5" fill="#2F7D93" />
+                  <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#F1F7ED">
+                    <path d="M306 290 H332" stroke="#F1F7ED" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <text x="338" y="295">Sensor 1 · 20 cm</text>
+                    <path d="M306 362 H332" stroke="#F1F7ED" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <text x="338" y="367">Sensor 2 · 40 cm</text>
+                  </g>
+                  <rect x="262" y="112" width="56" height="44" rx="10" fill="#243E36" />
+                  <rect x="266" y="104" width="48" height="10" rx="3" fill="#C2A83E" transform="rotate(-8 290 109)" />
+                  <circle cx="279" cy="134" r="4" fill="#7CA982" />
+                  <rect x="288" y="130" width="22" height="8" rx="4" fill="#3A6052" />
+                  <path d="M314 112 V78" stroke="#243E36" stroke-width="3" stroke-linecap="round" />
+                  <g fill="none" stroke="#2F7D93" stroke-width="3" stroke-linecap="round">
+                    <path d="M326 72 a16 16 0 0 1 0 20" opacity=".9" />
+                    <path d="M336 64 a28 28 0 0 1 0 36" opacity=".6" />
+                    <path d="M346 56 a40 40 0 0 1 0 52" opacity=".3" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div
+              class="absolute -bottom-8 left-3 w-44 rounded-3xl border border-salvia-200 bg-white/95 p-3 sm:-bottom-6 sm:w-64 sm:p-4 shadow-suave backdrop-blur sm:-left-8 dark:border-floresta-700 dark:bg-floresta-900/95"
+            >
+              <p class="text-xs font-bold uppercase tracking-[0.14em] text-salvia-600 dark:text-salvia-300">
+                Talhão 1 · Tomate
+              </p>
+              <p class="mt-1 flex items-baseline gap-1.5">
+                <span class="font-display text-3xl font-extrabold text-agua-600 sm:text-4xl dark:text-agua-400"
+                  >9,8</span
+                ><span class="text-sm font-bold text-floresta-600 dark:text-salvia-300">kPa</span>
+              </p>
+              <p
+                class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-atencao px-3 py-1 text-xs font-bold text-white"
+              >
+                <svg
+                  class="size-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                  <path d="M12 9v4M12 17h.01" />
+                </svg>
+                Atenção
+              </p>
+              <p class="mt-2 hidden text-xs text-floresta-700 sm:block dark:text-salvia-200">
+                Monitorar e se preparar para irrigar.
+              </p>
+            </div>
+            <p
+              class="absolute top-4 right-4 rounded-full bg-floresta-800/90 px-3 py-1.5 text-xs font-bold text-campo-50"
+            >
+              Exemplo com dados simulados
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PITCH VÍDEO -->
+      <section id="pitch-video" class="secao pt-16" aria-labelledby="titulo-video">
+        <div class="container-site">
+          <div class="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div class="revelar">
+              <p class="eyebrow">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                </svg>
+                Pitch Vídeo · Sprint 4
+              </p>
+              <h2 id="titulo-video" class="titulo-secao">Veja o site funcionando em menos de 3 minutos</h2>
+              <p class="texto-apoio">
+                Os testes de cada regra do Fale Conosco, a nova calculadora de irrigação e os cuidados de usabilidade
+                aplicados nas cinco páginas.
+              </p>
+              <a
+                id="link-video"
+                href="https://www.youtube.com/watch?v=GWJRU9CrTBA"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primario mt-8"
+              >
+                <svg
+                  class="size-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                </svg>
+                Assistir no YouTube
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 4h6v6" />
+                  <path d="M20 4 10 14" />
+                  <path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
+                </svg>
+              </a>
+              <div
+                class="mt-6 rounded-2xl border border-salvia-300 bg-white p-4 shadow-suave dark:border-floresta-600 dark:bg-floresta-900"
+              >
+                <p class="text-xs font-bold tracking-[0.14em] text-salvia-700 uppercase dark:text-salvia-300">
+                  Link do Pitch Vídeo da Sprint 4 no YouTube
+                </p>
+                <a
+                  id="link-video-texto"
+                  href="https://www.youtube.com/watch?v=GWJRU9CrTBA"
+                  target="_blank"
+                  rel="noopener"
+                  class="mt-1 inline-flex min-h-11 items-center font-semibold break-all text-floresta-900 underline decoration-trigo-400 decoration-2 underline-offset-4 hover:text-salvia-700 dark:text-campo-50 dark:hover:text-trigo-300"
+                  >https://www.youtube.com/watch?v=GWJRU9CrTBA</a
+                >
+              </div>
+            </div>
+            <div class="revelar">
+              <div
+                id="moldura-video"
+                class="relative aspect-video overflow-hidden rounded-4xl bg-floresta-800 shadow-suave ring-1 ring-floresta-700"
+              >
+                <div
+                  class="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_30%_20%,#3A6052,transparent_60%)] p-6 text-center"
+                >
+                  <div>
+                    <span
+                      class="mx-auto grid size-20 place-items-center rounded-full bg-trigo-400 text-floresta-900 shadow-suave"
+                      ><svg
+                        class="size-9 translate-x-0.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg
+                    ></span>
+                    <p class="mt-5 font-display text-2xl font-bold text-campo-50">Pitch Vídeo AgroTech · Sprint 4</p>
+                    <p class="mt-1 text-sm text-salvia-200">Fale Conosco e calculadora de irrigação</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOVIDADES DA SPRINT 4 -->
+      <section class="secao pt-0" aria-labelledby="titulo-novidades">
+        <div class="container-site">
+          <div class="max-w-3xl">
+            <p class="eyebrow">
+              <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"
+                />
+              </svg>
+              Novidades da Sprint 4
+            </p>
+            <h2 id="titulo-novidades" class="titulo-secao">O que chegou de novo no site</h2>
+            <p class="texto-apoio">
+              Tudo o que aparece no Pitch Vídeo da Sprint 4, para você testar por conta própria.
+            </p>
+          </div>
+          <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <li
+              class="card revelar flex flex-col border-2 border-agua-400 md:col-span-2 lg:col-span-1 bg-agua-100 dark:border-agua-600 dark:bg-agua-800/40"
+            >
+              <span class="grid size-12 place-items-center rounded-2xl bg-agua-600 text-white" aria-hidden="true"
+                ><svg
+                  class="size-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2.7s-6 6.4-6 11.3a6 6 0 0 0 12 0c0-4.9-6-11.3-6-11.3Z" />
+                  <path d="M9.5 14.5h5M12 12v5" /></svg
+              ></span>
+              <p class="mt-5 text-xs font-bold tracking-[0.14em] text-salvia-700 uppercase dark:text-salvia-300">
+                Nova funcionalidade
+              </p>
+              <h3 class="mt-1 text-xl font-bold">Calculadora de irrigação</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-floresta-700 dark:text-salvia-200">
+                Informe a cultura, a fase e a área e veja quantos litros aplicar por dia e por quanto tempo ligar o
+                gotejamento, com a conta explicada passo a passo.
+              </p>
+              <a
+                href="painel.html#calculadora"
+                class="mt-5 inline-flex min-h-11 items-center gap-2 self-start font-bold text-salvia-700 underline decoration-trigo-400 decoration-2 underline-offset-4 hover:text-floresta-900 dark:text-trigo-300 dark:hover:text-campo-50"
+                >Abrir a calculadora
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </li>
+            <li class="card revelar flex flex-col">
+              <span
+                class="grid size-12 place-items-center rounded-2xl bg-campo-100 text-salvia-700 dark:bg-floresta-800 dark:text-salvia-300"
+                aria-hidden="true"
+                ><svg
+                  class="size-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" /></svg
+              ></span>
+              <p class="mt-5 text-xs font-bold tracking-[0.14em] text-salvia-700 uppercase dark:text-salvia-300">
+                Formulário
+              </p>
+              <h3 class="mt-1 text-xl font-bold">Fale Conosco validado</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-floresta-700 dark:text-salvia-200">
+                Nome com sobrenome, e-mail no formato certo e mensagem de até 500 caracteres. Cada erro aparece embaixo
+                do campo, com uma mensagem clara.
+              </p>
+              <a
+                href="contato.html"
+                class="mt-5 inline-flex min-h-11 items-center gap-2 self-start font-bold text-salvia-700 underline decoration-trigo-400 decoration-2 underline-offset-4 hover:text-floresta-900 dark:text-trigo-300 dark:hover:text-campo-50"
+                >Testar o formulário
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </li>
+            <li class="card revelar flex flex-col">
+              <span
+                class="grid size-12 place-items-center rounded-2xl bg-campo-100 text-salvia-700 dark:bg-floresta-800 dark:text-salvia-300"
+                aria-hidden="true"
+                ><svg
+                  class="size-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="7" r="3" />
+                  <path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg
+              ></span>
+              <p class="mt-5 text-xs font-bold tracking-[0.14em] text-salvia-700 uppercase dark:text-salvia-300">
+                Usabilidade
+              </p>
+              <h3 class="mt-1 text-xl font-bold">Fácil de usar em qualquer tela</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-floresta-700 dark:text-salvia-200">
+                Trilha de navegação, botão de voltar ao topo, dicas nos campos, página própria para links quebrados e
+                layout pensado para celular, tablet e computador.
+              </p>
+              <a
+                href="sobre.html#usabilidade"
+                class="mt-5 inline-flex min-h-11 items-center gap-2 self-start font-bold text-salvia-700 underline decoration-trigo-400 decoration-2 underline-offset-4 hover:text-floresta-900 dark:text-trigo-300 dark:hover:text-campo-50"
+                >Ver os seis cuidados
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </li>
+          </ul>
+
+          <!-- Vídeo da Sprint 3, mantido como registro do projeto -->
+          <div
+            class="revelar mt-12 grid items-center gap-6 rounded-4xl border border-salvia-200 bg-white p-5 sm:grid-cols-[minmax(0,16rem)_1fr] sm:p-6 dark:border-floresta-700 dark:bg-floresta-900"
+          >
+            <a
+              href="https://youtu.be/SrypUj35emA"
+              target="_blank"
+              rel="noopener"
+              class="group relative block aspect-video overflow-hidden rounded-2xl bg-floresta-800"
+              aria-label="Assistir ao Pitch Vídeo da Sprint 3 no YouTube (abre em nova aba)"
+            >
+              <img
+                src="https://i.ytimg.com/vi/SrypUj35emA/hqdefault.jpg"
+                alt=""
+                onerror="this.remove()"
+                width="480"
+                height="360"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 size-full object-cover opacity-80 transition group-hover:opacity-100"
+              />
+              <span class="absolute inset-0 grid place-items-center">
+                <span
+                  class="grid size-14 place-items-center rounded-full bg-trigo-400 text-floresta-900 shadow-suave transition group-hover:scale-110"
+                  ><svg class="size-7 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg
+                ></span>
+              </span>
+            </a>
+            <div>
+              <p class="text-xs font-bold tracking-[0.14em] text-salvia-700 uppercase dark:text-salvia-300">
+                Sprint 3 · Protótipo do site
+              </p>
+              <h3 class="mt-1 text-xl font-bold">Pitch Vídeo da Sprint 3: navegação pelo site</h3>
+              <p class="mt-2 text-sm leading-relaxed text-floresta-700 dark:text-salvia-200">
+                O primeiro vídeo do protótipo, com o passeio pelas cinco páginas. Fica aqui como registro da evolução do
+                projeto.
+              </p>
+              <a
+                href="https://youtu.be/SrypUj35emA"
+                target="_blank"
+                rel="noopener"
+                class="mt-2 inline-flex min-h-11 items-center text-sm font-semibold break-all text-floresta-900 underline decoration-trigo-400 decoration-2 underline-offset-4 hover:text-salvia-700 dark:text-campo-50 dark:hover:text-trigo-300"
+                >https://youtu.be/SrypUj35emA</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- O PROBLEMA EM NÚMEROS -->
+      <section
+        class="bg-floresta-800 py-16 text-campo-50 sm:py-24 dark:bg-floresta-900"
+        aria-labelledby="titulo-numeros"
+      >
+        <div class="container-site">
+          <div class="max-w-3xl revelar">
+            <p class="eyebrow bg-floresta-700 text-trigo-300 dark:bg-floresta-800">
+              <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 3v18h18" />
+                <path d="M7 16v-4M12 16V8M17 16v-7" />
+              </svg>
+              Por que isso importa
+            </p>
+            <h2 id="titulo-numeros" class="titulo-secao text-campo-50">
+              A água move a produção. Decidir sem informação custa caro.
+            </h2>
+            <p class="mt-4 text-lg text-salvia-200">
+              Falta informação em tempo real no momento de decidir quando irrigar. É esse ponto que o AgroTech resolve.
+            </p>
+          </div>
+          <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="revelar rounded-3xl border border-floresta-700 bg-floresta-900/60 p-6">
+              <p class="font-display text-4xl font-extrabold text-trigo-300 sm:text-5xl">
+                <span data-contar="50.3" data-casas="1">50,3</span>%
+              </p>
+              <p class="mt-3 text-campo-50">da água retirada no Brasil em 2024 foi usada pela agricultura irrigada.</p>
+              <p class="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-salvia-300">Fonte: ANA, 2026</p>
+            </li>
+            <li class="revelar rounded-3xl border border-floresta-700 bg-floresta-900/60 p-6">
+              <p class="font-display text-4xl font-extrabold text-trigo-300 sm:text-5xl">
+                <span data-contar="1056.3" data-casas="1">1.056,3</span> m³/s
+              </p>
+              <p class="mt-3 text-campo-50">
+                de água retirada pela agricultura irrigada no Brasil em 2024, a maior parcela entre os usos.
+              </p>
+              <p class="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-salvia-300">Fonte: ANA, 2026</p>
+            </li>
+            <li class="revelar rounded-3xl border border-floresta-700 bg-floresta-900/60 p-6">
+              <p class="font-display text-4xl font-extrabold text-trigo-300 sm:text-5xl">2,2 a 3,6x</p>
+              <p class="mt-3 text-campo-50">
+                mais produtividade em áreas irrigadas de arroz, feijão e trigo, em comparação ao cultivo de sequeiro.
+              </p>
+              <p class="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-salvia-300">Fonte: ANA, 2026</p>
+            </li>
+            <li class="revelar rounded-3xl border border-floresta-700 bg-floresta-900/60 p-6">
+              <p class="font-display text-4xl font-extrabold text-trigo-300 sm:text-5xl">
+                <span data-contar="733" data-casas="0">733</span> mi
+              </p>
+              <p class="mt-3 text-campo-50">de pessoas passaram fome no mundo em 2023, segundo a ONU.</p>
+              <p class="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-salvia-300">Fonte: ONU/FAO, 2024</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section class="secao" aria-labelledby="titulo-etapas">
+        <div class="container-site">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div class="max-w-2xl revelar">
+              <p class="eyebrow">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m12 2 10 5-10 5L2 7l10-5Z" />
+                  <path d="m2 12 10 5 10-5" />
+                  <path d="m2 17 10 5 10-5" />
+                </svg>
+                Como funciona
+              </p>
+              <h2 id="titulo-etapas" class="titulo-secao">Do solo à decisão em quatro etapas</h2>
+            </div>
+            <a href="solucao.html" class="btn btn-secundario self-start md:self-auto"
+              >Ver o fluxograma completo
+              <svg
+                class="size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+          </div>
+          <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="card revelar group relative flex flex-col transition duration-300 hover:-translate-y-1">
+              <span
+                class="absolute top-5 right-6 font-display text-5xl font-extrabold text-campo-100 transition group-hover:text-trigo-200 dark:text-floresta-800"
+                >01</span
+              >
+              <span class="bolha-icone relative"
+                ><svg
+                  class="icone"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4.9 19.1a10 10 0 0 1 0-14.2" />
+                  <path d="M7.8 16.2a6 6 0 0 1 0-8.4" />
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M16.2 7.8a6 6 0 0 1 0 8.4" />
+                  <path d="M19.1 4.9a10 10 0 0 1 0 14.2" /></svg
+              ></span>
+              <h3 class="relative mt-5 text-xl font-bold">Captação</h3>
+              <p class="relative mt-2 text-floresta-700 dark:text-salvia-200">
+                Sensores instalados no solo medem a tensão da água em kPa na zona das raízes.
+              </p>
+            </li>
+            <li class="card revelar group relative flex flex-col transition duration-300 hover:-translate-y-1">
+              <span
+                class="absolute top-5 right-6 font-display text-5xl font-extrabold text-campo-100 transition group-hover:text-trigo-200 dark:text-floresta-800"
+                >02</span
+              >
+              <span class="bolha-icone relative"
+                ><svg
+                  class="icone"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="5" width="14" height="14" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" rx="1" />
+                  <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" /></svg
+              ></span>
+              <h3 class="relative mt-5 text-xl font-bold">Processamento</h3>
+              <p class="relative mt-2 text-floresta-700 dark:text-salvia-200">
+                As leituras são registradas e comparadas com o perfil agronômico da área.
+              </p>
+            </li>
+            <li class="card revelar group relative flex flex-col transition duration-300 hover:-translate-y-1">
+              <span
+                class="absolute top-5 right-6 font-display text-5xl font-extrabold text-campo-100 transition group-hover:text-trigo-200 dark:text-floresta-800"
+                >03</span
+              >
+              <span class="bolha-icone relative"
+                ><svg
+                  class="icone"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" /></svg
+              ></span>
+              <h3 class="relative mt-5 text-xl font-bold">Recomendação</h3>
+              <p class="relative mt-2 text-floresta-700 dark:text-salvia-200">
+                O sistema classifica o solo em Adequada, Atenção ou Irrigação recomendada.
+              </p>
+            </li>
+            <li class="card revelar group relative flex flex-col transition duration-300 hover:-translate-y-1">
+              <span
+                class="absolute top-5 right-6 font-display text-5xl font-extrabold text-campo-100 transition group-hover:text-trigo-200 dark:text-floresta-800"
+                >04</span
+              >
+              <span class="bolha-icone relative"
+                ><svg
+                  class="icone"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                  <path d="M11 18h2" /></svg
+              ></span>
+              <h3 class="relative mt-5 text-xl font-bold">Apresentação</h3>
+              <p class="relative mt-2 text-floresta-700 dark:text-salvia-200">
+                O produtor acompanha leituras, histórico e registros pelo celular ou computador.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PARA QUEM -->
+      <section class="secao bg-campo-100/60 dark:bg-floresta-900/50" aria-labelledby="titulo-publico">
+        <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+          <div class="revelar">
+            <p class="eyebrow">
+              <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="9" cy="8" r="3.5" />
+                <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+                <circle cx="17" cy="9" r="2.5" />
+                <path d="M16 14.2c3 .3 5.5 2.4 5.5 5.8" />
+              </svg>
+              Para quem é
+            </p>
+            <h2 id="titulo-publico" class="titulo-secao">Feito para quem planta e não tem tempo a perder</h2>
+            <p class="texto-apoio">
+              O foco inicial são produtores de pequeno e médio porte do Centro-Oeste, especialmente da agricultura
+              familiar, que encontram barreiras de custo, complexidade e conhecimento técnico nas soluções atuais.
+            </p>
+            <ul class="mt-8 space-y-4">
+              <li class="flex gap-4">
+                <span class="bolha-icone size-11"
+                  ><svg
+                    class="size-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
+                    <circle cx="12" cy="10" r="2.5" /></svg></span
+                ><span
+                  ><strong class="block">Centro-Oeste primeiro</strong
+                  ><span class="text-floresta-700 dark:text-salvia-200"
+                    >Mato Grosso, Mato Grosso do Sul, Goiás e Distrito Federal.</span
+                  ></span
+                >
+              </li>
+              <li class="flex gap-4">
+                <span class="bolha-icone size-11"
+                  ><svg
+                    class="size-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6" /></svg></span
+                ><span
+                  ><strong class="block">Perfil de cada área</strong
+                  ><span class="text-floresta-700 dark:text-salvia-200"
+                    >Cultura, solo, fase da planta e método de irrigação definem o limite certo.</span
+                  ></span
+                >
+              </li>
+              <li class="flex gap-4">
+                <span class="bolha-icone size-11"
+                  ><svg
+                    class="size-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                    <path d="M11 18h2" /></svg></span
+                ><span
+                  ><strong class="block">Informação clara</strong
+                  ><span class="text-floresta-700 dark:text-salvia-200"
+                    >Três situações simples e uma ação sugerida, sem termos difíceis.</span
+                  ></span
+                >
+              </li>
+            </ul>
+          </div>
+          <article class="card revelar relative p-8 sm:p-10">
+            <div class="flex items-center gap-4">
+              <span
+                class="grid size-16 place-items-center rounded-2xl bg-trigo-400 font-display text-2xl font-extrabold text-floresta-900"
+                aria-hidden="true"
+                >J</span
+              >
+              <div>
+                <strong class="block font-display text-xl">João, 48 anos</strong
+                ><span class="text-sm text-floresta-600 dark:text-salvia-300"
+                  >Pequeno produtor rural · persona do projeto</span
+                >
+              </div>
+            </div>
+            <blockquote
+              class="mt-6 font-display text-2xl leading-snug font-semibold text-floresta-800 dark:text-campo-50"
+            >
+              “Quero uma solução acessível e simples, que me mostre com clareza a hora certa de irrigar.”
+            </blockquote>
+            <p class="mt-6 text-floresta-700 dark:text-salvia-200">
+              João trabalha com agricultura familiar. Nem sempre sabe como está a umidade do solo e não tem recursos
+              para sistemas de monitoramento complexos.
+            </p>
+            <a
+              href="sobre.html"
+              class="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-salvia-700 underline decoration-trigo-400 decoration-2 underline-offset-4 hover:text-floresta-900 dark:text-trigo-300"
+              >Conheça o projeto
+              <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAMADA FINAL -->
+      <section class="secao" aria-labelledby="titulo-cta">
+        <div class="container-site">
+          <div
+            class="revelar relative overflow-hidden rounded-4xl bg-floresta-800 px-6 py-14 text-center sm:px-12 sm:py-20 dark:bg-floresta-900 dark:ring-1 dark:ring-floresta-700"
+          >
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute -right-20 -bottom-24 size-80 rounded-full bg-trigo-400/20 blur-2xl"
+            ></div>
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-24 -left-16 size-72 rounded-full bg-salvia-400/20 blur-2xl"
+            ></div>
+            <p
+              class="relative mx-auto inline-flex items-center gap-2 rounded-full bg-floresta-700 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-trigo-300"
+            >
+              <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1" />
+              </svg>
+              ODS 2 · Fome Zero e Agricultura Sustentável
+            </p>
+            <h2
+              id="titulo-cta"
+              class="relative mx-auto mt-6 max-w-3xl text-3xl font-extrabold text-campo-50 sm:text-5xl"
+            >
+              Mais alimento, uso eficiente da água e comunidades mais resilientes.
+            </h2>
+            <p class="relative mx-auto mt-5 max-w-2xl text-lg text-salvia-200">
+              Quer saber mais, sugerir uma parceria ou testar a solução no seu campo? Fale com a equipe.
+            </p>
+            <div class="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href="contato.html" class="btn btn-primario"
+                ><svg
+                  class="size-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12a8 8 0 0 1-11.7 7.1L3 21l1.9-6.3A8 8 0 1 1 21 12Z" />
+                </svg>
+                Fale Conosco</a
+              >
+              <a href="painel.html" class="btn btn-claro">Ver o painel do produtor</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-floresta-900 text-salvia-200 dark:bg-black/30">
+      <div class="container-site grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
+        <div>
+          <a href="index.html" class="flex items-center gap-3" aria-label="AgroTech, página inicial">
+            <svg class="size-10" viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" rx="14" fill="#C2A83E" />
+              <path
+                d="M37 9C23 9 12.5 16 12.5 28c0 3.2.8 5.6 2.2 8 2.4-8.6 8-15 16.6-19-7 4.8-11.8 11.2-14.2 19.8 2.4.8 4.6.9 6.4.9 12 0 16.8-11.2 13.5-28.7Z"
+                fill="#1A2E28"
+              />
+              <circle cx="34" cy="36" r="3" fill="#5BA9BE" />
+            </svg>
+            <span class="font-display text-2xl font-extrabold text-campo-50"
+              >Agro<span class="text-trigo-400">Tech</span></span
+            >
+          </a>
+          <p class="mt-5 max-w-sm font-display text-xl font-semibold leading-snug text-campo-50">
+            Dados hoje.<br />Colheitas melhores amanhã.
+          </p>
+          <p class="mt-3 max-w-sm text-sm">
+            Sistema inteligente de monitoramento do solo e apoio à decisão para irrigação.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-sans text-xs font-bold uppercase tracking-[0.16em] text-trigo-300">Navegação</h2>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="index.html" class="transition hover:text-trigo-300">Início</a></li>
+            <li><a href="solucao.html" class="transition hover:text-trigo-300">Solução</a></li>
+            <li><a href="painel.html" class="transition hover:text-trigo-300">Painel</a></li>
+            <li><a href="sobre.html" class="transition hover:text-trigo-300">Sobre</a></li>
+            <li><a href="contato.html" class="transition hover:text-trigo-300">Fale Conosco</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-sans text-xs font-bold uppercase tracking-[0.16em] text-trigo-300">Projeto acadêmico</h2>
+          <p class="mt-4 text-sm leading-relaxed">
+            Projeto integrador AgroTech · Engenharia de Software · FIAP · Turma 1ESOR-2026.
+          </p>
+          <p class="mt-3 flex items-center gap-2 text-sm">
+            <svg
+              class="size-5 text-trigo-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="5" />
+              <circle cx="12" cy="12" r="1" />
+            </svg>
+            Alinhado ao ODS 2, Meta 2.4 da ONU
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-floresta-700">
+        <div class="container-site flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span id="ano">2026</span> AgroTech. Protótipo acadêmico, sem fins comerciais.</p>
+          <p>Os dados exibidos no Painel são simulados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      type="button"
+      id="btn-topo"
+      class="pointer-events-none fixed right-4 bottom-4 z-40 grid size-12 translate-y-3 place-items-center rounded-full bg-floresta-800 text-campo-50 opacity-0 shadow-suave transition duration-300 hover:bg-floresta-700 dark:bg-trigo-400 dark:text-floresta-900 dark:hover:bg-trigo-300"
+      aria-label="Voltar ao topo da página"
+      title="Voltar ao topo"
+    >
+      <svg
+        class="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </svg>
+    </button>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "agrotech",
+  "version": "1.1.0",
+  "description": "AgroTech · Sprint 4 · Site validado, com calculadora de irrigação e publicado no GitHub Pages (HTML, Tailwind CSS 4 e JavaScript) · FIAP 1ESOR-2026",
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --watch",
+    "build:prod": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --minify"
+  },
+  "keywords": [
+    "agrotech",
+    "fiap",
+    "tailwindcss",
+    "irrigacao"
+  ],
+  "author": "Grupo AgroTech · FIAP 1ESOR-2026",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.4",
+    "tailwindcss": "^4.3.4"
+  },
+  "private": true
+}

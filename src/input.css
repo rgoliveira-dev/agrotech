@@ -1,0 +1,271 @@
+/* ==========================================================================
+   AgroTech · Sprint 4 · Arquivo de entrada do Tailwind CSS 4
+   Gera: dist/css/styles.css  (npm run build  ou  npm run build:prod)
+   ========================================================================== */
+@import "tailwindcss";
+
+/* Modo escuro controlado pela classe .dark no <html> (apostila Tailwind, cap. 02) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Fontes locais: o site funciona sem internet */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Identidade visual: paleta "Agrotech3" escolhida pelo grupo + tons derivados */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Fundo claro (folha) */
+  --color-campo-50: #f1f7ed; /* paleta */
+  --color-campo-100: #e0eec6; /* paleta */
+  --color-campo-200: #cfe3b0;
+
+  /* Sálvia (destaques) */
+  --color-salvia-200: #c7dcc9;
+  --color-salvia-300: #a9c8ad;
+  --color-salvia-400: #7ca982; /* paleta */
+  --color-salvia-500: #5e8f66;
+  --color-salvia-600: #4a7452;
+  --color-salvia-700: #3b5d42;
+
+  /* Floresta (textos e superfícies escuras) */
+  --color-floresta-600: #3a6052;
+  --color-floresta-700: #2f5146;
+  --color-floresta-800: #243e36; /* paleta */
+  --color-floresta-900: #1a2e28;
+  --color-floresta-950: #101d19;
+
+  /* Trigo (ação e destaque) */
+  --color-trigo-100: #f4edd3;
+  --color-trigo-200: #e9dca6;
+  --color-trigo-300: #dcc97a;
+  --color-trigo-400: #c2a83e; /* paleta */
+  --color-trigo-500: #a58c2c;
+  --color-trigo-600: #7c6820;
+
+  /* Água (leituras dos sensores) */
+  --color-agua-100: #dceef2;
+  --color-agua-400: #5ba9be;
+  --color-agua-600: #2f7d93;
+  --color-agua-800: #1d5262;
+
+  /* Estados da condição hídrica (fluxograma da Fase 1) */
+  --color-adequada: #2f8a4c;
+  --color-atencao: #b98500;
+  --color-irrigar: #c0392b;
+
+  --shadow-suave: 0 1px 2px rgb(16 29 25 / 0.06), 0 8px 24px -12px rgb(16 29 25 / 0.18);
+  --radius-4xl: 2rem;
+
+  --animate-surgir: surgir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Base */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-campo-50 font-sans text-floresta-800 antialiased dark:bg-floresta-950 dark:text-campo-50;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-floresta-800 dark:text-campo-50;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-trigo-300 text-floresta-900;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-trigo-400;
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Componentes reaproveitados nas 5 páginas (diretiva @apply, apostila cap. 02) */
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .secao {
+    @apply py-16 sm:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-campo-100 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-salvia-700 dark:bg-floresta-800 dark:text-salvia-300;
+  }
+  .titulo-secao {
+    @apply mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1];
+  }
+  .texto-apoio {
+    @apply mt-4 text-base leading-relaxed text-floresta-700 sm:text-lg dark:text-salvia-200;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-200 sm:text-base;
+  }
+  .btn-primario {
+    @apply bg-trigo-400 text-floresta-900 shadow-suave hover:-translate-y-0.5 hover:bg-trigo-300;
+  }
+  .btn-secundario {
+    @apply border-2 border-floresta-800 text-floresta-800 hover:bg-floresta-800 hover:text-campo-50 dark:border-campo-100 dark:text-campo-50 dark:hover:bg-campo-50 dark:hover:text-floresta-900;
+  }
+  .btn-claro {
+    @apply bg-campo-50 text-floresta-900 hover:bg-white;
+  }
+
+  .card {
+    @apply rounded-3xl border border-salvia-200/70 bg-white p-6 shadow-suave dark:border-floresta-700 dark:bg-floresta-900;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-salvia-300 bg-white px-3 py-1.5 text-sm font-semibold text-floresta-800 dark:border-floresta-600 dark:bg-floresta-900 dark:text-campo-50;
+  }
+
+  .link-nav {
+    @apply rounded-full px-4 py-2 text-sm font-semibold text-floresta-700 transition hover:bg-campo-100 hover:text-floresta-900 dark:text-salvia-200 dark:hover:bg-floresta-800 dark:hover:text-campo-50;
+  }
+  .link-nav[aria-current="page"] {
+    @apply bg-floresta-800 text-campo-50 hover:bg-floresta-800 hover:text-campo-50 dark:bg-trigo-400 dark:text-floresta-900;
+  }
+
+  .icone {
+    @apply size-6 shrink-0;
+  }
+  .bolha-icone {
+    @apply grid size-12 place-items-center rounded-2xl bg-campo-100 text-salvia-700 dark:bg-floresta-800 dark:text-salvia-300;
+  }
+
+  /* Formulário (Fale Conosco) */
+  .rotulo {
+    @apply mb-1.5 block text-sm font-bold text-floresta-800 dark:text-campo-50;
+  }
+  .campo {
+    @apply block w-full rounded-2xl border-2 border-salvia-200 bg-white px-4 py-3 text-base text-floresta-900 transition placeholder:text-floresta-600/60 focus:border-salvia-500 focus:outline-none focus:ring-4 focus:ring-salvia-300/40 dark:border-floresta-700 dark:bg-floresta-900 dark:text-campo-50 dark:placeholder:text-salvia-300/60;
+  }
+  /* Validação feita no JavaScript (Sprint 4): o script marca aria-invalid
+     em cada campo e a cor e a mensagem aparecem por aqui */
+  .campo[aria-invalid="true"],
+  .campo:user-invalid {
+    @apply border-irrigar ring-4 ring-irrigar/15;
+  }
+  .campo[aria-invalid="false"] {
+    @apply border-adequada;
+  }
+  .erro {
+    @apply mt-1.5 hidden text-sm font-semibold text-irrigar dark:text-[#ff8a7d];
+  }
+  .campo[aria-invalid="true"] ~ .erro,
+  .campo[aria-invalid="true"] ~ div > .erro {
+    @apply block;
+  }
+  .ajuda {
+    @apply mt-1.5 text-xs text-floresta-600 dark:text-salvia-300;
+  }
+  /* Rótulo, campo e mensagens em linhas compartilhadas (subgrid): se um rótulo
+     quebrar em duas linhas, os campos lado a lado continuam alinhados */
+  .grupo-campo {
+    @apply row-span-3 grid grid-rows-subgrid;
+  }
+  .grupo-campo > .rotulo {
+    @apply self-end;
+  }
+
+  /* Trilha de navegação (usabilidade: o usuário sabe onde está) */
+  .trilha {
+    @apply flex flex-wrap items-center gap-1.5 text-sm font-semibold text-floresta-600 dark:text-salvia-300;
+  }
+  .trilha a {
+    @apply underline decoration-salvia-300 underline-offset-4 transition hover:text-floresta-900 hover:decoration-trigo-400 dark:hover:text-campo-50;
+  }
+  .trilha [aria-current="page"] {
+    @apply text-floresta-900 dark:text-campo-50;
+  }
+
+  /* Calculadora de irrigação (Painel) */
+  .resultado-calc {
+    @apply rounded-2xl bg-campo-50 p-4 dark:bg-floresta-800;
+  }
+  .resultado-calc dt {
+    @apply text-xs font-bold uppercase tracking-[0.12em] text-salvia-700 dark:text-salvia-300;
+  }
+  .resultado-calc dd {
+    @apply mt-1 font-display text-2xl font-extrabold text-floresta-900 dark:text-campo-50;
+  }
+
+  /* Fluxograma */
+  .no-fluxo {
+    @apply relative w-full cursor-pointer rounded-2xl border-2 bg-white px-4 py-3 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-suave dark:bg-floresta-900;
+  }
+  .no-fluxo[aria-pressed="true"] {
+    @apply ring-4 ring-trigo-400;
+  }
+  .seta-fluxo {
+    @apply mx-auto h-6 w-0.5 bg-salvia-400 dark:bg-floresta-600;
+  }
+
+  /* Tabelas */
+  .tabela {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .tabela th {
+    @apply bg-floresta-800 px-4 py-3 font-bold text-campo-50 first:rounded-tl-2xl last:rounded-tr-2xl;
+  }
+  .tabela td {
+    @apply border-b border-salvia-200 px-4 py-3 align-top dark:border-floresta-700;
+  }
+  .tabela tbody tr:nth-child(even) td {
+    @apply bg-campo-50 dark:bg-floresta-900/60;
+  }
+
+  /* Animação de entrada ao rolar (ativada pelo main.js) */
+  .js .revelar {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js .revelar.visivel {
+    opacity: 1;
+    transform: none;
+  }
+}

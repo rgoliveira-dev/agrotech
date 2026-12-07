@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página não encontrada · AgroTech</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#243E36" />
+    <script>
+      /* O GitHub Pages mostra esta página em qualquer endereço que não existe,
+         até dentro de pastas. A tag <base> faz os links apontarem sempre para
+         a raiz do site (ex.: /agrotech/), e não para a pasta errada. */
+      (function () {
+        if (window.location.protocol === "file:") return;
+        var base = document.createElement("base");
+        var pasta = window.location.pathname.split("/")[1];
+        base.href = window.location.hostname.endsWith("github.io") && pasta ? "/" + pasta + "/" : "/";
+        document.head.appendChild(base);
+      })();
+      try {
+        var temaSalvo = localStorage.getItem("agrotech-tema");
+        if (temaSalvo === "escuro" || (!temaSalvo && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (erro) {}
+    </script>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <main id="conteudo" class="grid flex-1 place-items-center px-5 py-16">
+      <div class="w-full max-w-xl text-center">
+        <a href="index.html" class="inline-flex items-center gap-3" aria-label="AgroTech, página inicial">
+          <svg class="size-12 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="14" class="fill-floresta-800 dark:fill-trigo-400" />
+            <path
+              d="M37 9C23 9 12.5 16 12.5 28c0 3.2.8 5.6 2.2 8 2.4-8.6 8-15 16.6-19-7 4.8-11.8 11.2-14.2 19.8 2.4.8 4.6.9 6.4.9 12 0 16.8-11.2 13.5-28.7Z"
+              class="fill-trigo-400 dark:fill-floresta-800"
+            />
+            <circle cx="34" cy="36" r="3" class="fill-agua-400" />
+          </svg>
+          <span class="font-display text-3xl font-extrabold tracking-tight text-floresta-800 dark:text-campo-50"
+            >Agro<span class="text-trigo-500 dark:text-trigo-400">Tech</span></span
+          >
+        </a>
+        <p class="mt-10 font-display text-8xl font-extrabold text-salvia-400 dark:text-floresta-700">404</p>
+        <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">Esta página não existe</h1>
+        <p class="texto-apoio mx-auto max-w-md">
+          O endereço pode ter sido digitado errado ou a página mudou de lugar. Escolha por onde continuar:
+        </p>
+        <nav aria-label="Páginas do site" class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="index.html" class="btn btn-primario">Voltar ao início</a>
+          <a href="painel.html" class="btn btn-secundario">Painel do produtor</a>
+          <a href="contato.html" class="btn btn-secundario">Fale Conosco</a>
+        </nav>
+      </div>
+    </main>
+  </body>
+</html>
